@@ -105,6 +105,16 @@ bun run test:browser
 | `scripts/yckr.py` | makes the SQLite file and calls `yckr` with your local builds |
 | `scripts/duvay.mjs` | builds the DuVay files in `client/shared/assets/duvay` (`bun run duvay`) |
 
+## State
+
+This is a finished exercise, not a product.
+
+- All six routes and the page work and have tests. The tests ran on macOS only.
+- The GitHub workflow tests only the database script and the DuVay files. It cannot test the API or the page until the three programs above have a release.
+- There is no sign-in, no release and no deployment.
+- The page opens the list of any user number, also when that user does not exist. The list is then empty, and adding a task gives the error `404`.
+- A change of `database/schema.sql` does not change a database file that exists already.
+
 ## Contribute
 
 See [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md).
