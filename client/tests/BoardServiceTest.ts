@@ -78,7 +78,7 @@ export default class BoardServiceTest {
     Assert.equals(2, calls.length)
   }
 
-  @ValueSource(['', 'me', '0', '1.5'])
+  @ValueSource(["", "me", "0", "1.5"])
   async testAsksForAUserNumberInPlainWords(text: string): Promise<void> {
     const board = await this.board([])
     board.leave()
