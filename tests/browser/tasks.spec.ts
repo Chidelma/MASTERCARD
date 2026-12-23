@@ -71,3 +71,22 @@ test('shows a clear message and keeps the text', async ({ page }) => {
   await expect(field(page, 'Task')).toHaveValue('Tea')
   await page.screenshot({ path: 'dist/screenshots/problem-phone.png', fullPage: true, animations: 'disabled' })
 })
+
+test('adds one task when the button is pressed twice', async ({ page }) => {
+  await join(page)
+  await page.route('**/tasks', async (route) => {
+    await new Promise((done) => setTimeout(done, 300))
+    await route.continue()
+  })
+  await field(page, 'Task').fill('Buy tea')
+  await field(page, 'Description').fill('Green')
+  await page.getByRole('button', { name: 'Add task' }).dblclick()
+  await expect(page.getByText('"Buy tea" is on your list.')).toBeVisible()
+  await expect(row(page, 'Buy tea')).toHaveCount(1)
+})
+
+test('asks for a user number in plain words', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Open', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('Write your user number, for example 12.')
+})

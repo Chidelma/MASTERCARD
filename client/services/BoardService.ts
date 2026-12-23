@@ -13,6 +13,8 @@ import type { TaskRow } from '/models/TaskRow.ts'
 export default class BoardService {
   private static readonly DATE_LENGTH = 10
   private static readonly NO_DATE = 'No date'
+  private static readonly USER_NUMBER = /^0*[1-9]\d*$/
+  private static readonly NUMBER_NEEDED = 'Write your user number, for example 12.'
   private static readonly NO_TASK: TaskDraft = { name: '', description: '', due_date: '' }
   private static readonly NO_PERSON: PersonDraft = { first_name: '', last_name: '', home_address: '' }
 
@@ -20,6 +22,7 @@ export default class BoardService {
   readonly taskClient!: TaskClient
 
   private tasks: Task[] = []
+  private busy = false
   rows: TaskRow[] = []
   selected: string[] = []
   caller = ''
@@ -64,7 +67,7 @@ export default class BoardService {
   }
 
   async enter(): Promise<void> {
-    await this.report(async () => this.open(this.number.trim()))
+    await this.report(async () => this.open(this.requireNumber(this.number.trim())))
   }
 
   async join(): Promise<void> {
@@ -96,6 +99,11 @@ export default class BoardService {
   private async open(caller: string): Promise<void> {
     this.fill(await this.taskClient.list(caller) as Task[])
     this.caller = caller
+  }
+
+  private requireNumber(text: string): string {
+    if (!BoardService.USER_NUMBER.test(text)) throw new Error(BoardService.NUMBER_NEEDED)
+    return text
   }
 
   private edit(task: Task): void {
@@ -135,6 +143,12 @@ export default class BoardService {
   }
 
   private async report(action: () => Promise<void>): Promise<void> {
+    const allowed = [action].filter(() => !this.busy)
+    await Promise.all(allowed.map((next) => this.run(next)))
+  }
+
+  private async run(action: () => Promise<void>): Promise<void> {
+    this.busy = true
     this.problem = ''
     this.notice = ''
     try {
@@ -142,6 +156,8 @@ export default class BoardService {
     } catch (error) {
       const { detail } = { detail: (error as Error).message, ...Behaviors.errorBody<Problem>(error) }
       this.problem = detail
+    } finally {
+      this.busy = false
     }
   }
 }

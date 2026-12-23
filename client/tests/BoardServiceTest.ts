@@ -66,6 +66,36 @@ export default class BoardServiceTest {
     Assert.equals('', board.problem)
   }
 
+  async testAddsATaskOnceWhenTheButtonIsPressedTwice(): Promise<void> {
+    const calls: unknown[] = []
+    const board = await this.board(calls)
+    board.write({ detail: { name: 'name', value: 'Call' } })
+    board.write({ detail: { name: 'description', value: 'The bank' } })
+    await Promise.all([board.add(), board.add()])
+    Assert.equals([['add', { name: 'Call', description: 'The bank', due_date: null }, '3']], calls)
+    Assert.equals('"Call" is on your list.', board.notice)
+    await board.add()
+    Assert.equals(2, calls.length)
+  }
+
+  @ValueSource(['', 'me', '0', '1.5'])
+  async testAsksForAUserNumberInPlainWords(text: string): Promise<void> {
+    const board = await this.board([])
+    board.leave()
+    board.writeNumber({ detail: { name: 'number', value: text } })
+    await board.enter()
+    Assert.equals(['Write your user number, for example 12.', ''], [board.problem, board.caller])
+  }
+
+  async testOpensTheTasksAfterAWrongNumber(): Promise<void> {
+    const board = await this.board([])
+    board.leave()
+    await board.enter()
+    board.writeNumber({ detail: { name: 'number', value: '3' } })
+    await board.enter()
+    Assert.equals(['', '3'], [board.problem, board.caller])
+  }
+
   private async board(calls: unknown[]): Promise<BoardService> {
     this.taskClient = {
       join: async (person: PersonDraft) => { calls.push(['join', person]); return { ...person, id: 12 } },
