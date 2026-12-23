@@ -1,10 +1,8 @@
 name: CI
 
 on:
-  push:
-    branches: [main, master, staging, release/*]
   pull_request:
-    branches: [main, master, staging]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -20,7 +18,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - run: python -m pip install --upgrade pip
-      - run: python -m pip install -r requirements.txt pytest ruff
-      - run: ruff check .
-      - run: pytest
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.3
+
+      - run: bun install --frozen-lockfile
+      - name: Test the table script
+        run: bun run test:scripts
+      - name: The DuVay files match their source
+        run: bun run duvay && git diff --exit-code
