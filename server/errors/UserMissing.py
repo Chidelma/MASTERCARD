@@ -1,0 +1,2 @@
+class UserMissing(Exception):
+    pass

@@ -1,0 +1,2 @@
+class AccessRefused(Exception):
+    pass

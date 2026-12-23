@@ -1,0 +1,2 @@
+class TaskMissing(Exception):
+    pass

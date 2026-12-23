@@ -1,0 +1,2 @@
+class InputRejected(Exception):
+    pass

@@ -1,8 +1,13 @@
+node_modules/
+dist/
+data/
+.tachyon/
 __pycache__/
 *.py[cod]
-.pytest_cache/
 .ruff_cache/
 .venv/
-build/
-dist/
+.env
 .DS_Store
+/AGENTS.md
+/CLAUDE.md
+.github/copilot-instructions.md

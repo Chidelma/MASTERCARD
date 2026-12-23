@@ -1,4 +1,0 @@
-services:
-  api:
-    command: uv run pytest
-
