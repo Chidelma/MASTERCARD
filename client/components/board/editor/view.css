@@ -3,3 +3,4 @@
 .editor__panel h2 { margin: 0; font-size: 1.25rem; }
 .editor__actions { display: flex; flex-wrap: wrap; gap: var(--w-space-3); align-items: center; }
 .editor__actions .w-alert-dialog-trigger { min-height: 3rem; color: #a3221b; background: transparent; border: 1px solid currentColor; }
+.editor__panel .w-text-field--textarea.w-text-field--outlined.w-text-field--floating .w-text-field-label.w-text-field-label { transform: translateY(-50%); }
