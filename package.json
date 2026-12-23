@@ -1,0 +1,22 @@
+{
+  "name": "mastercard",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "duvay": "bun scripts/duvay.mjs",
+    "start": "python3 scripts/yckr.py data/tasks.db --kw --k serve .",
+    "test": "bun run test:scripts && bun run test:page && bun run test:server && bun run test:http",
+    "test:page": "python3 scripts/yckr.py dist/unit/tasks.db --kw test .",
+    "test:server": "python3 scripts/yckr.py dist/unit/tasks.db --k test . --coverage",
+    "test:http": "PYTHONPATH=tests/support python3 -m unittest discover -s tests/http",
+    "test:browser": "playwright test",
+    "test:scripts": "python3 -m unittest discover -s tests/scripts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1",
+    "@types/bun": "1.4.3",
+    "typescript": "6.0.3"
+  }
+}

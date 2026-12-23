@@ -1,0 +1,26 @@
+{
+  "prefix": "mcard",
+  "duvay": {
+    "release": "26.46.03",
+    "commit": "6c8daafbc0276a73a50c54f920904cd4960d5326",
+    "checksum": "sha256:4dab0652075b776fd750a1d58a3a2c46daf7419ad4a73d65163a91f077cfd40b"
+  },
+  "components": [],
+  "copied": [
+    {
+      "tag": "w-alert",
+      "folder": "ui/w-alert",
+      "defines": [
+        "w-alert"
+      ],
+      "needs": [],
+      "source": {
+        "release": "26.46.03",
+        "commit": "6c8daafbc0276a73a50c54f920904cd4960d5326",
+        "file": "src/components/alert.js"
+      },
+      "checksum": "sha256:7a71556231e85d035e74e82809d2b363b8331519a24ec57c53b945e65234633d",
+      "notes": []
+    }
+  ]
+}

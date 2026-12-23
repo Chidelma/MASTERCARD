@@ -1,0 +1,32 @@
+<section class="user" aria-label="User">
+  <div aria-live="polite">
+    <logic :if="board.problem">
+      <w-alert type="error" variant="tonal" title="This did not work" :text="board.problem"></w-alert>
+    </logic>
+    <logic :else-if="board.notice">
+      <w-alert type="success" variant="tonal" :text="board.notice"></w-alert>
+    </logic>
+  </div>
+  <logic :if="board.caller">
+    <div class="user__now">
+      <p>You are user <strong>{board.caller}</strong>.</p>
+      <w-btn variant="outlined" text="Change user" on:click="board.leave()"></w-btn>
+    </div>
+  </logic>
+  <logic else>
+    <div class="user__choice">
+      <div class="user__form">
+        <h2>Open your tasks</h2>
+        <w-text-field label="Your user number" name="number" inputmode="numeric" :value="board.number" on:change="board.writeNumber($event)"></w-text-field>
+        <div><w-btn variant="filled" size="lg" text="Open" on:click="board.enter()"></w-btn></div>
+      </div>
+      <div class="user__form">
+        <h2>Or make a new user</h2>
+        <w-text-field label="First name" name="first_name" :value="board.person.first_name" on:change="board.writePerson($event)"></w-text-field>
+        <w-text-field label="Last name" name="last_name" :value="board.person.last_name" on:change="board.writePerson($event)"></w-text-field>
+        <w-text-field label="Home address" name="home_address" :value="board.person.home_address" on:change="board.writePerson($event)"></w-text-field>
+        <div><w-btn variant="tonal" size="lg" text="Make user" on:click="board.join()"></w-btn></div>
+      </div>
+    </div>
+  </logic>
+</section>

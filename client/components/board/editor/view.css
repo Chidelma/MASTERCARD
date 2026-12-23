@@ -1,0 +1,5 @@
+.editor { min-width: 0; }
+.editor__panel { display: grid; gap: var(--w-space-5); min-width: 0; padding: var(--w-space-6); background: var(--w-surface); border: 1px solid var(--task-line); border-radius: 0.75rem; }
+.editor__panel h2 { margin: 0; font-size: 1.25rem; }
+.editor__actions { display: flex; flex-wrap: wrap; gap: var(--w-space-3); align-items: center; }
+.editor__actions .w-alert-dialog-trigger { min-height: 3rem; color: #a3221b; background: transparent; border: 1px solid currentColor; }

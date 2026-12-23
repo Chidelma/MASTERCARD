@@ -1,0 +1,27 @@
+<div class="editor">
+  <logic :if="board.caller">
+    <section class="editor__panel" aria-labelledby="editor-title">
+      <logic :if="board.selected.length">
+        <h2 id="editor-title">Change the task</h2>
+      </logic>
+      <logic else>
+        <h2 id="editor-title">Add a task</h2>
+      </logic>
+      <w-text-field label="Task" name="name" :value="board.draft.name" on:change="board.write($event)"></w-text-field>
+      <w-textarea label="Description" name="description" rows="3" :value="board.draft.description" on:change="board.write($event)"></w-textarea>
+      <w-text-field label="Due date" name="due_date" type="date" :value="board.day" on:change="board.write($event)"></w-text-field>
+      <logic :if="board.selected.length">
+        <div class="editor__actions">
+          <w-btn variant="filled" size="lg" text="Save changes" on:click="board.change()"></w-btn>
+          <w-btn variant="outlined" size="lg" text="Cancel" on:click="board.clear()"></w-btn>
+          <w-alert-dialog title="Delete this task?" description="It goes away from your list." action="Delete" cancel="Keep it" destructive on:close="board.remove($event)"></w-alert-dialog>
+        </div>
+      </logic>
+      <logic else>
+        <div class="editor__actions">
+          <w-btn variant="filled" size="lg" text="Add task" on:click="board.add()"></w-btn>
+        </div>
+      </logic>
+    </section>
+  </logic>
+</div>

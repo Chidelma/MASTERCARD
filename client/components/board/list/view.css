@@ -1,0 +1,9 @@
+.list { min-width: 0; }
+.list__panel { display: grid; gap: var(--w-space-4); min-width: 0; padding: var(--w-space-6); background: var(--w-surface); border: 1px solid var(--task-line); border-radius: 0.75rem; }
+.list__panel h2 { margin: 0; font-size: 1.25rem; }
+.list__panel p { margin: 0; color: var(--w-text-subtle); }
+.list__panel w-data-table { min-width: 0; }
+.list__panel w-data-table input { accent-color: var(--w-primary); }
+.list__panel .w-data-table-footer { flex-wrap: wrap; }
+.list__panel .w-table--responsive-stack td.w-table-select { display: block; width: auto; text-align: start; }
+.list__panel td.w-table-select input { width: 1.25rem; height: 1.25rem; }

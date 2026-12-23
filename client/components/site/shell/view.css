@@ -1,0 +1,5 @@
+.site { width: min(100% - 2rem, 68rem); margin-inline: auto; padding-bottom: var(--w-space-16); }
+.site__header { padding-block: var(--w-space-10) var(--w-space-6); }
+.site__header h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; }
+.site__header p { margin: var(--w-space-2) 0 0; color: var(--w-text-subtle); font-size: 1.125rem; }
+.site__main { display: grid; gap: var(--w-space-6); align-items: start; }

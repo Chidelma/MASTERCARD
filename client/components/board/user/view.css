@@ -1,0 +1,7 @@
+.user { display: grid; gap: var(--w-space-5); min-width: 0; }
+.user h2 { margin: 0; font-size: 1.25rem; }
+.user__now { display: flex; flex-wrap: wrap; gap: var(--w-space-3); align-items: center; }
+.user__now p { margin: 0; }
+.user__choice { display: grid; gap: var(--w-space-6); align-items: start; }
+.user__form { display: grid; gap: var(--w-space-5); min-width: 0; padding: var(--w-space-6); background: var(--w-surface); border: 1px solid var(--task-line); border-radius: 0.75rem; }
+@media (min-width: 48rem) { .user__choice { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -1,0 +1,12 @@
+<div class="list">
+  <logic :if="board.caller">
+    <section class="list__panel" aria-labelledby="list-title">
+      <h2 id="list-title">Your tasks</h2>
+      <p>Choose a row to change or delete the task.</p>
+      <w-data-table aria-label="Tasks" item-value="id" show-select select-strategy="single" hover mobile-breakpoint="560"
+        no-data-text="You have no tasks. Add the first one."
+        headers='[{"title":"Task","key":"name"},{"title":"Description","key":"description"},{"title":"Due","key":"due"}]'
+        :items="board.rows" :selected="board.selected" on:update:selected="board.choose($event)"></w-data-table>
+    </section>
+  </logic>
+</div>
